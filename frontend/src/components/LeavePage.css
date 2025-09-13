@@ -1,0 +1,395 @@
+/* LeavePage.css */
+.leave-page-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.leave-page-header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.leave-page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.leave-page-header p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #e0e0e0;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  text-align: center;
+  background-color: #ffebee;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 500px;
+  margin: 50px auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.error-message h3 {
+  color: #c62828;
+  margin-bottom: 15px;
+}
+
+.error-message button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s;
+}
+
+.error-message button:hover {
+  background-color: #2980b9;
+}
+
+.leave-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.user-info-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.user-info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-right: 20px;
+}
+
+.user-details h2 {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+}
+
+.user-details p {
+  margin: 0 0 10px 0;
+  color: #7f8c8d;
+}
+
+.user-role {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.user-role.employee {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.user-role.manager {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.user-role.admin {
+  background-color: #fce4ec;
+  color: #c2185b;
+}
+
+.leave-balance-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.balance-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.balance-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.balance-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+}
+
+.balance-card.vacation::before {
+  background: linear-gradient(90deg, #36D1DC 0%, #5B86E5 100%);
+}
+
+.balance-card.sick::before {
+  background: linear-gradient(90deg, #FF5F6D 0%, #FFC371 100%);
+}
+
+.balance-card.other::before {
+  background: linear-gradient(90deg, #834d9b 0%, #d04ed6 100%);
+}
+
+.card-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  font-size: 2rem;
+}
+
+.balance-card.vacation .card-icon {
+  background-color: rgba(54, 209, 220, 0.15);
+  color: #36D1DC;
+}
+
+.balance-card.sick .card-icon {
+  background-color: rgba(255, 95, 109, 0.15);
+  color: #FF5F6D;
+}
+
+.balance-card.other .card-icon {
+  background-color: rgba(132, 78, 155, 0.15);
+  color: #834d9b;
+}
+
+.card-content h3 {
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+.days-count {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+  line-height: 1;
+}
+
+.balance-card.vacation .days-count {
+  color: #36D1DC;
+}
+
+.balance-card.sick .days-count {
+  color: #FF5F6D;
+}
+
+.balance-card.other .days-count {
+  color: #834d9b;
+}
+
+.card-content p {
+  margin: 0;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  min-width: 180px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+  color: white;
+  box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+.btn-secondary {
+  background: white;
+  color: #3498db;
+  border: 2px solid #3498db;
+}
+
+.btn-secondary:hover {
+  background: #f7f9fc;
+  transform: translateY(-2px);
+}
+
+.btn-primary i, .btn-secondary i {
+  margin-right: 10px;
+}
+
+.leave-info-section {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.leave-info-section h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.policy-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.policy-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  border-left: 4px solid #3498db;
+  transition: transform 0.3s;
+}
+
+.policy-card:hover {
+  transform: translateY(-3px);
+}
+
+.policy-card h4 {
+  margin: 0 0 15px 0;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.policy-card p {
+  margin: 0;
+  color: #7f8c8d;
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .leave-page-container {
+    padding: 15px;
+  }
+  
+  .leave-page-header h1 {
+    font-size: 2rem;
+  }
+  
+  .user-info-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .user-avatar {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+  
+  .balance-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .card-icon {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+  
+  .action-buttons {
+    justify-content: center;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .leave-balance-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .policy-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .days-count {
+    font-size: 2rem;
+  }
+}
